@@ -10,6 +10,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Context was just compacted. If this session is a hub (it ran /hub): re-read the board where CLAUDE.md says (the Hub board: line), and file as GitHub issues any idea in the summary that has no issue number yet. Other sessions: ignore this line.'",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

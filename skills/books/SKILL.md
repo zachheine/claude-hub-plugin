@@ -26,7 +26,15 @@ Work in the primary checkout by absolute path. Run each step, in order, and repo
 3. **Hours, quietly.** Run `python3 <this skill's dir>/scripts/attention.py --repo <primary> --since <since>` and append the estimate to `~/.claude/dispatch/<repo>/hours.jsonl` as one line: `{"period": ["<from>", "<to>"], "estimate_h": <n>, "confirmed_h": null, "note": "estimate, unconfirmed"}`. **Do not ask the user anything.** Confirmation happens once a day, across every repo, in the daily report. The estimate is attention time inferred from typed messages, never billable hours. Run this before the changelog step, so a generator that reads the hours log ships the current period list.
 4. **Changelog.** If the repo has a generator (`npm run changelog`, a `scripts/*changelog*`, or a line in CLAUDE.md), run it and commit the regenerated payload to the default branch as one commit, `chore(changelog): regenerate after <shas>`, then push. If the payload did not change, commit nothing. If there is no generator, say so once; scaffolding one is a spoke's job.
 5. **Board checkboxes.** If the repo's scoping doc has checkboxes for the merged items that the spoke did not tick, tick them in the same commit or a `docs:` commit. Do not rewrite prose.
-6. **Reply** with one line per step. That reply is all the hub sees.
+6. **Backlog health, report only** (skip in a repo with no GitHub remote). One line each, flagging only what is off:
+   - Board size: find the `Hub board:` line in CLAUDE.md; `wc -w` the file, or for a pinned issue `gh issue view <n> --json body -q .body | wc -w`. Flag over 800 words.
+   - Area labels: `gh issue list --state open --limit 300 --json number,labels -q '[.[] | select(([.labels[].name | select(startswith("area:"))] | length) != 1) | .number]'`. Flag any issue without exactly one `area:` label.
+   - `next`: `gh issue list --state open -l next --json number -q length`. Flag over 7.
+   - Stale: `gh issue list --state open --limit 300 --json number,updatedAt -q '[.[] | select(.updatedAt < "<date 60 days ago>T00:00:00Z")] | length'`. Report the count.
+   - Merged PRs in this train: for each, `gh pr view <n> --json body -q .body`; flag a body with neither a `## Follow-ups` section nor "Follow-ups: none".
+   - Roadmap: if `docs/ROADMAP.md` (or `ROADMAP.md`) exists, report the days since its last commit (`git log -1 --format=%cs -- <path>`), so the hub can decide whether it needs a refresh.
+   - Chores: if `docs/ops/CHORES.md` exists, list overdue rows (rule at the top of that file); a template is at `<this skill's dir>/templates/CHORES.md`.
+7. **Reply** with one line per step. That reply is all the hub sees.
 
 ## "clean up now"
 
