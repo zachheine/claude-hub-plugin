@@ -30,6 +30,7 @@ Work in the primary checkout by absolute path. Run each step, in order, and repo
    - Board size: find the `Hub board:` line in CLAUDE.md; `wc -w` the file, or for a pinned issue `gh issue view <n> --json body -q .body | wc -w`. Flag over 800 words.
    - Area labels: `gh issue list --state open --limit 300 --json number,labels -q '[.[] | select(([.labels[].name | select(startswith("area:"))] | length) != 1) | .number]'`. Flag any issue without exactly one `area:` label.
    - `next`: `gh issue list --state open -l next --json number -q length`. Flag over 7.
+   - Untriaged follow-ups: `gh issue list --state open -l follow-up --limit 300 --json number,labels -q '[.[] | select([.labels[].name | select(startswith("size:"))] | length == 0)] | length'`. Report the count.
    - Stale: `gh issue list --state open --limit 300 --json number,updatedAt -q '[.[] | select(.updatedAt < "<date 60 days ago>T00:00:00Z")] | length'`. Report the count.
    - Merged PRs in this train: for each, `gh pr view <n> --json body -q .body`; flag a body with neither a `## Follow-ups` section nor "Follow-ups: none".
    - Roadmap: if `docs/ROADMAP.md` (or `ROADMAP.md`) exists, report the days since its last commit (`git log -1 --format=%cs -- <path>`), so the hub can decide whether it needs a refresh.

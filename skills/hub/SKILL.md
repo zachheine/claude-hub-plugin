@@ -116,6 +116,7 @@ Measured rules (2026-11-25):
 
 - **Starts are refused on a turn another session's message or an automated event began**: a spoke's "PR ready" or "wrapped" message, a CI event. On those turns the tool can only post a card, so start the next wave on the user's turn, or say in one line that a card is waiting.
 - **Spokes you start are linked to you.** The list tool with `linked: true` lists them, and the app wakes you with a short note quoting a spoke's report each time it ends a turn. That note is the signal to check its PR; do not poll. A spoke reaches you with the send-message tool addressed to `"parent"`.
+- **A spoke's notes files land outside its worktree:** a side session told to write to "the shared notes folder" writes to `~/Library/Application Support/Claude/side-session-notes/<hub's local id>/`, which survives the spoke's archive. Look there for any file a spoke's report names but you cannot find (measured 2026-11-30: a Fable review's full wording was there).
 - **Archiving a session archives its finished side sessions**, so never archive the hub while it has spokes in flight (responsibility 7).
 - Add each spoke to the board as it starts: name, full `local_<uuid>` id, branch, issue, model, fence.
 
