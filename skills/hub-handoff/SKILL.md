@@ -20,7 +20,7 @@ A hub's conversation is not the record. The board in memory, open PRs, worktrees
 
 ## In the old hub
 
-1. **Flush.** Bring the board up to date: every in-flight spoke (name, `local_...` session id, branch, PR, fence, state: building, PR open, awaiting merge, wrapping), decisions taken since the last board write, standing directions the user gave this session, open questions waiting on the user, and the next action you were about to take.
+1. **Flush.** If the hub has kept the board as a snapshot and ideas as issues (hub skill, "Backlog and board"), there is little to flush: rewrite the snapshot with anything that changed since its last write, file as issues any ideas discussed but not yet filed, and note the next action you were about to take. If the board is still an append-only journal, run the hub skill's one-time migration first, or at least write a snapshot section at the top of the note.
 2. **Write the handoff note** where the step above says, in this shape:
 
    ```
@@ -30,6 +30,7 @@ A hub's conversation is not the record. The board in memory, open PRs, worktrees
    ## In-flight spokes
    - <name> <local_id> <branch> <PR or none> <state> fence: <files>
    ## Decisions since the board was last written
+## Ideas filed as issues this session (numbers)
    ## Standing directions from the user
    ## Waiting on the user
    ## Next action
