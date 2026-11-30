@@ -1,9 +1,9 @@
 {
   "version": 1,
   "ref": "origin/main",
-  "head": "7291486f606b2be3a5b4a5b81f684962bddff6d1",
-  "headShort": "7291486f",
-  "headDate": "2026-11-29T23:18:35-08:00",
+  "head": "7eb6af426391e837c5ff614d6354f7eb066aa6e2",
+  "headShort": "7eb6af42",
+  "headDate": "2026-11-29T23:45:43-08:00",
   "generatedFrom": "https://github.com/zachheine/claude-hub-plugin.git",
   "prBase": "https://github.com/zachheine/claude-hub-plugin/pull",
   "kinds": [
@@ -25,12 +25,12 @@
     }
   ],
   "counts": {
-    "total": 42,
+    "total": 45,
     "byKind": {
-      "skill": 31,
+      "skill": 32,
       "release": 3,
-      "docs": 0,
-      "chore": 8
+      "docs": 1,
+      "chore": 9
     }
   },
   "periods": [
@@ -63,6 +63,88 @@
     }
   ],
   "entries": [
+    {
+      "sha": "7eb6af426391e837c5ff614d6354f7eb066aa6e2",
+      "short": "7eb6af42",
+      "date": "2026-11-29T23:45:43-08:00",
+      "subject": "4.2: rename the books skill to chores; hubs keep a CHORES.md only for real recurring chores",
+      "pr": null,
+      "type": null,
+      "scope": null,
+      "steps": [],
+      "files": 14,
+      "insertions": 34,
+      "deletions": 34,
+      "areas": [
+        {
+          "path": "skills/chores",
+          "files": 5
+        },
+        {
+          "path": ".claude-plugin",
+          "files": 2
+        },
+        {
+          "path": "(root)",
+          "files": 2
+        },
+        {
+          "path": "skills/dispatch",
+          "files": 2
+        },
+        {
+          "path": "hooks",
+          "files": 1
+        }
+      ],
+      "kind": "skill",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "56ac3737511bcbc53dd4285bd3a6ba5ff585ad7d",
+      "short": "56ac3737",
+      "date": "2026-11-29T23:27:38-08:00",
+      "subject": "docs: Hub board location and Hub areas for this repo (4.1)",
+      "pr": null,
+      "type": "docs",
+      "scope": null,
+      "steps": [],
+      "files": 1,
+      "insertions": 9,
+      "deletions": 0,
+      "areas": [
+        {
+          "path": "(root)",
+          "files": 1
+        }
+      ],
+      "kind": "docs",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "292f91dc817dd14284d7c72300ccc966e2e3ab30",
+      "short": "292f91dc",
+      "date": "2026-11-29T23:18:37-08:00",
+      "subject": "chore(changelog): regenerate after 4.1.1",
+      "pr": null,
+      "type": "chore",
+      "scope": "changelog",
+      "steps": [],
+      "files": 1,
+      "insertions": 58,
+      "deletions": 6,
+      "areas": [
+        {
+          "path": "docs",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
     {
       "sha": "7291486f606b2be3a5b4a5b81f684962bddff6d1",
       "short": "7291486f",
