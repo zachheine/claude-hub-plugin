@@ -28,7 +28,8 @@ Work in the primary checkout by absolute path. Run each step, in order, and repo
 5. **Board checkboxes.** If the repo's scoping doc has checkboxes for the merged items that the spoke did not tick, tick them in the same commit or a `docs:` commit. Do not rewrite prose.
 6. **Backlog health, report only** (skip in a repo with no GitHub remote). One line each, flagging only what is off:
    - Board size: find the `Hub board:` line in CLAUDE.md; `wc -w` the file, or for a pinned issue `gh issue view <n> --json body -q .body | wc -w`. Flag over 800 words.
-   - Area labels: `gh issue list --state open --limit 300 --json number,labels -q '[.[] | select(([.labels[].name | select(startswith("area:"))] | length) != 1) | .number]'`. Flag any issue without exactly one `area:` label.
+   - Area labels: `gh issue list --state open --limit 300 --json number,labels -q '[.[] | select((.labels | map(.name) | index("hub-board")) == null) | select(([.labels[].name | select(startswith("area:"))] | length) != 1) | .number]'`. Flag any issue without exactly one `area:` label (the `hub-board` issue is exempt).
+   - Catch-all: `gh issue list --state open --limit 300 --json labels -q '[.[].labels[].name | select(startswith("area:"))] | group_by(.) | map("\(.[0]) \(length)") | join(", ")'`. Flag `area:platform` above about a quarter of open issues: it is becoming a catch-all, and the hub should propose splitting it.
    - `next`: `gh issue list --state open -l next --json number -q length`. Flag over 7.
    - Untriaged follow-ups: `gh issue list --state open -l follow-up --limit 300 --json number,labels -q '[.[] | select([.labels[].name | select(startswith("size:"))] | length == 0)] | length'`. Report the count.
    - Stale: `gh issue list --state open --limit 300 --json number,updatedAt -q '[.[] | select(.updatedAt < "<date 60 days ago>T00:00:00Z")] | length'`. Report the count.

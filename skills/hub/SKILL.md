@@ -44,7 +44,7 @@ The hub must be able to vanish at any moment and lose nothing but its next sente
 
 **Labels** (four kinds; colons without spaces, so `gh` calls need no quoting):
 
-- `area:<feature>`: **exactly one per issue**, from a fixed list of five to ten per repo in CLAUDE.md under `## Hub areas`, one of them `area:platform` for cross-cutting work. Reuse before inventing; propose a new area to the user rather than creating it silently. One axis per repo (feature areas by default; a separate `surface:<web|ios|api>` only where the repo truly ships several). An idea spanning two areas is usually two spokes.
+- `area:<feature>`: **exactly one per issue**, from a fixed list of five to ten per repo in CLAUDE.md under `## Hub areas`, one of them `area:platform` for cross-cutting work (keep it under about a quarter of open issues; past that, propose a split). Reuse before inventing; propose a new area to the user rather than creating it silently. One axis per repo (feature areas by default; a separate `surface:<web|ios|api>` only where the repo truly ships several). An idea spanning two areas is usually two spokes.
 - `follow-up`: filed by a spoke for work its PR deliberately left.
 - `needs-zach`: a flag on any issue blocked on a decision only the user can make. On invocation, read new comments on `needs-zach` issues, so the user can answer from GitHub.
 - `next`: what to start next, **at most seven open**. On a `needs-zach` issue it means "ask this first".
