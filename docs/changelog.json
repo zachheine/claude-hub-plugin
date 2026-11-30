@@ -1,9 +1,9 @@
 {
   "version": 1,
   "ref": "origin/main",
-  "head": "7eb6af426391e837c5ff614d6354f7eb066aa6e2",
-  "headShort": "7eb6af42",
-  "headDate": "2026-11-29T23:45:43-08:00",
+  "head": "b3b6fbd50314fb91014370f872cad9b70dd6244e",
+  "headShort": "b3b6fbd5",
+  "headDate": "2026-11-29T23:50:25-08:00",
   "generatedFrom": "https://github.com/zachheine/claude-hub-plugin.git",
   "prBase": "https://github.com/zachheine/claude-hub-plugin/pull",
   "kinds": [
@@ -25,12 +25,12 @@
     }
   ],
   "counts": {
-    "total": 45,
+    "total": 47,
     "byKind": {
-      "skill": 32,
+      "skill": 33,
       "release": 3,
       "docs": 1,
-      "chore": 9
+      "chore": 10
     }
   },
   "periods": [
@@ -63,6 +63,58 @@
     }
   ],
   "entries": [
+    {
+      "sha": "b3b6fbd50314fb91014370f872cad9b70dd6244e",
+      "short": "b3b6fbd5",
+      "date": "2026-11-29T23:50:25-08:00",
+      "subject": "4.2.1: pilot lessons: merged citations flag, not drop; labels one per line (zsh); board issue exempt from area check; platform catch-all check",
+      "pr": null,
+      "type": null,
+      "scope": null,
+      "steps": [],
+      "files": 4,
+      "insertions": 12,
+      "deletions": 8,
+      "areas": [
+        {
+          "path": "skills/hub",
+          "files": 2
+        },
+        {
+          "path": ".claude-plugin",
+          "files": 1
+        },
+        {
+          "path": "skills/chores",
+          "files": 1
+        }
+      ],
+      "kind": "skill",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "b8b782ee6af2f60d40b995b425f4fb4175e17343",
+      "short": "b8b782ee",
+      "date": "2026-11-29T23:46:41-08:00",
+      "subject": "chore(changelog): regenerate after 4.2",
+      "pr": null,
+      "type": "chore",
+      "scope": "changelog",
+      "steps": [],
+      "files": 1,
+      "insertions": 89,
+      "deletions": 7,
+      "areas": [
+        {
+          "path": "docs",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
     {
       "sha": "7eb6af426391e837c5ff614d6354f7eb066aa6e2",
       "short": "7eb6af42",
