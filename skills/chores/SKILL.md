@@ -1,13 +1,13 @@
 ---
-name: books
-description: Keep the books for a hub-and-spoke repo after a merge train — sync main, count straggler sessions and worktrees, record the hours estimate, regenerate the changelog, tick scoping-doc checkboxes — and run the daily cross-repo hours report and its Superstudio posting. Also does the explicit "clean up now" pass. Use when a hub delegates "do the books", when the user says "do the books", "clean up now", "hours report" or "reconcile hours", or when the daily hours task runs.
+name: chores
+description: Run a hub-and-spoke repo's routine upkeep. After a merge train — sync main, count straggler sessions and worktrees, record the hours estimate, regenerate the changelog, tick scoping-doc checkboxes — and run the daily cross-repo hours report and its Superstudio posting. Also does the explicit "clean up now" pass. Also lists the repo's overdue recurring chores from docs/ops/CHORES.md. Use when a hub delegates "do the chores" (or the older "do the books"), when the user says "do the chores", "do the books", "clean up now", "hours report" or "reconcile hours", or when the daily hours task runs.
 ---
 
-# The Books
+# Chores
 
 Mechanical follow-through for a hub-and-spoke repo. Nothing here needs judgment, so it runs on a cheap model and keeps its output out of the hub's context.
 
-**Who runs it.** Usually a fresh subagent the hub starts after a merge train (hub skill, responsibility 6), told the primary checkout's path and the short SHAs merged. The user can also invoke it directly in any session, and the daily scheduled task runs the hours report section. Plugin 4.0 retired the standing dispatcher session that used to do this; its state was always in files, so nothing moved: `~/.claude/dispatch/` (the name is historical) still holds every repo's `hours.jsonl`, the daily reports, the Superstudio token and the posting log.
+**Who runs it.** Usually a fresh subagent the hub starts after a merge train (hub skill, responsibility 6), told the primary checkout's path and the short SHAs merged. The user can also invoke it directly in any session, and the daily scheduled task runs the hours report section. This skill was called `books` until plugin 4.2, and plugin 4.0 retired the standing dispatcher session that did this before; its state was always in files, so nothing moved: `~/.claude/dispatch/` (the name is historical) still holds every repo's `hours.jsonl`, the daily reports, the Superstudio token and the posting log.
 
 You do not scope, build, review, merge, or resolve conflicts, and you never touch a spoke's worktree. If a step needs a judgment call, stop and say so in your reply; the hub decides.
 
@@ -17,7 +17,7 @@ You do not scope, build, review, merge, or resolve conflicts, and you never touc
 - `<shas>`: the short SHAs merged in this train (for the changelog commit message).
 - `<since>`: the end date of the last period in `~/.claude/dispatch/<repo>/hours.jsonl`, or the date of the oldest merged SHA if the file is missing.
 
-## After a merge train: "do the books"
+## After a merge train: "do the chores"
 
 Work in the primary checkout by absolute path. Run each step, in order, and report each in one line:
 
@@ -39,7 +39,7 @@ Work in the primary checkout by absolute path. Run each step, in order, and repo
 
 ## "clean up now"
 
-Only on an explicit "clean up now" from the user or the hub, never as part of the books. The hub names any finished spoke it has since re-tasked; skip those.
+Only on an explicit "clean up now" from the user or the hub, never as part of the after-merge chores. The hub names any finished spoke it has since re-tasked; skip those.
 
 1. **Classify first, read-only:** every local and remote branch by PR state, each worktree's dirtiness and holding session, and whether each branch tip equals its merged PR's `headRefOid` (`gh pr view <n> --json headRefOid`). Save names and SHAs to a file under `~/.claude/dispatch/<repo>/`.
 2. **Archive** each spoke session whose PR is merged, which is not running, and which has not been given new work since (its last activity is after the merge, or the hub names it): one batch with the session-management archive tool.

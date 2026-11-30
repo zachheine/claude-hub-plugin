@@ -18,7 +18,7 @@ Overdue means: today is later than "Last done" plus the section's cadence (Weekl
 
 | Chore | How | Last done |
 |---|---|---|
-| The books | A fresh Sonnet subagent runs the `books` skill; its backlog-health lines go to the user | never |
+| After-merge chores | A fresh Sonnet subagent runs the `chores` skill; its backlog-health lines go to the user | never |
 
 ## Weekly
 

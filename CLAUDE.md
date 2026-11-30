@@ -7,6 +7,6 @@ Hub board: project memory, `hub-board-claude-hub-plugin.md` (public repo, so not
 ## Hub areas
 
 - `area:hub`: the hub skill, briefs, spawning, merging, the board
-- `area:books`: the books skill, hours report and posting, chores
+- `area:chores`: the chores skill, hours report and posting, CHORES.md
 - `area:handoff`: the hub-handoff skill
 - `area:platform`: cross-cutting: plugin packaging, hooks, Claude app features, changelog
