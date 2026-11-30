@@ -1,9 +1,9 @@
 {
   "version": 1,
   "ref": "origin/main",
-  "head": "c68215c886a5016bf95984313db45cf23f8a27f2",
-  "headShort": "c68215c8",
-  "headDate": "2026-11-29T23:15:51-08:00",
+  "head": "7291486f606b2be3a5b4a5b81f684962bddff6d1",
+  "headShort": "7291486f",
+  "headDate": "2026-11-29T23:18:35-08:00",
   "generatedFrom": "https://github.com/zachheine/claude-hub-plugin.git",
   "prBase": "https://github.com/zachheine/claude-hub-plugin/pull",
   "kinds": [
@@ -25,12 +25,12 @@
     }
   ],
   "counts": {
-    "total": 40,
+    "total": 42,
     "byKind": {
-      "skill": 30,
+      "skill": 31,
       "release": 3,
       "docs": 0,
-      "chore": 7
+      "chore": 8
     }
   },
   "periods": [
@@ -63,6 +63,58 @@
     }
   ],
   "entries": [
+    {
+      "sha": "7291486f606b2be3a5b4a5b81f684962bddff6d1",
+      "short": "7291486f",
+      "date": "2026-11-29T23:18:35-08:00",
+      "subject": "4.1.1: books reports untriaged follow-ups; where spokes' notes files land",
+      "pr": null,
+      "type": null,
+      "scope": null,
+      "steps": [],
+      "files": 3,
+      "insertions": 3,
+      "deletions": 1,
+      "areas": [
+        {
+          "path": ".claude-plugin",
+          "files": 1
+        },
+        {
+          "path": "skills/books",
+          "files": 1
+        },
+        {
+          "path": "skills/hub",
+          "files": 1
+        }
+      ],
+      "kind": "skill",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "dc32fbbe9a271a39d2939dde31244f42cb8f6839",
+      "short": "dc32fbbe",
+      "date": "2026-11-29T23:16:03-08:00",
+      "subject": "chore(changelog): regenerate after 4.1",
+      "pr": null,
+      "type": "chore",
+      "scope": "changelog",
+      "steps": [],
+      "files": 1,
+      "insertions": 91,
+      "deletions": 6,
+      "areas": [
+        {
+          "path": "docs",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
     {
       "sha": "c68215c886a5016bf95984313db45cf23f8a27f2",
       "short": "c68215c8",
