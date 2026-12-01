@@ -1,6 +1,6 @@
 ---
 name: hub-handoff
-description: Move a repo's hub role from one session to a fresh one without losing in-flight work — the old hub flushes its board and writes a handoff note, retires itself, and forwards stragglers; the new hub picks up the note, announces itself to every spoke, and archives the old hub once its spokes have wrapped. Use when the user says "hub handoff", "hand off the hub", "move to a new hub", "fresh hub", "retire this hub", "this hub is bloated", or is moving a hub to another machine or account. Not needed to switch between two different repos' hubs.
+description: Move a repo's hub role from one session to a fresh one without losing in-flight work — the old hub flushes its board and writes a handoff note, retires itself, and forwards stragglers; the new hub picks up the note, announces itself to every spoke, and archives the old hub once its spokes have retired. Use when the user says "hub handoff", "hand off the hub", "move to a new hub", "fresh hub", "retire this hub", "this hub is bloated", or is moving a hub to another machine or account. Not needed to switch between two different repos' hubs.
 ---
 
 # Hub handoff
@@ -31,7 +31,7 @@ A hub's conversation is not the record. The board (where CLAUDE.md's `Hub board:
    - <name> <full local_<uuid> id> <branch> <PR or none> <state> fence: <files>
    ## Decisions since the board was last written
    ## Ideas not yet filed as issues (should be empty)
-   ## Wrap-ups owed: <spoke, full local id, PR, deploy steps still to do>
+   ## Retires owed: <spoke, full local id, PR, deploy steps still to do>
    ## Standing directions from the user
    ## Waiting on the user
    ## Next action
@@ -46,12 +46,12 @@ A hub's conversation is not the record. The board (where CLAUDE.md's `Hub board:
 
 1. **Read the note**, then establish ground truth as the hub skill says. Where the note and ground truth disagree, ground truth wins; say so on the board.
 2. **Fold the note into the board** (where the `Hub board:` line says), so it survives this session's own compaction.
-3. **Announce yourself.** Send the retired hub "I am the new hub for <repo>: <your local_... id>. Forward spoke messages here." Send each in-flight spoke "The hub for <repo> is now session <your local_... id>. Send PR-ready and wrapped messages there, not to parent." Spokes the old hub started stay linked to it; the app keeps waking it, and it forwards.
+3. **Announce yourself.** Send the retired hub "I am the new hub for <repo>: <your local_... id>. Forward spoke messages here." Send each in-flight spoke "The hub for <repo> is now session <your local_... id>. Send PR-ready and retired messages there, not to parent." Spokes the old hub started stay linked to it; the app keeps waking it, and it forwards.
 4. **Delete the note** so it cannot be picked up twice: `rm ~/.claude/dispatch/<repo>/handoff.md`, or for `HUB-HANDOFF.md` a commit `docs: hub handoff picked up` that removes it, pushed.
-5. **Archive the retired hub once every spoke it started has wrapped**, with the session-management archive tool; do not ask the user (spoke and hub retirement are standing decisions). Before then, archiving it would archive its finished side sessions, which includes spokes idle while they wait for their merge, and they would lose their exit pass. Put "retired hub <id>: archive after <spoke names> wrap" on the board.
+5. **Archive the retired hub once every spoke it started has retired**, with the session-management archive tool; do not ask the user (spoke and hub retirement are standing decisions). Before then, archiving it would archive its finished side sessions, which includes spokes idle while they wait for their merge, and they would lose their session record. Put "retired hub <id>: archive after <spoke names> wrap" on the board.
 6. Tell the user in one line that the handoff is done and what is in flight.
 
 ## Cross-account and cloud limits
 
-- A hub in another account cannot see this machine's sessions, linked sessions, memory, or `~/.claude`, and the two hubs cannot message each other, so the old hub cannot forward. Only the committed note and GitHub cross. Either let in-flight spokes merge and wrap before handing off, or split ownership: the old hub keeps merging and retiring the spokes it started (list them in the note under "Staying with the old hub"), and the new hub takes only new work and must not merge those PRs. The old hub renames itself `Retired hub - <repo>` only when its last spoke has wrapped. **Before a cross-account handoff, the old hub sends every wrap-up it owes** (after the deploy steps are done) and lists any it could not send under "Wrap-ups owed" in the note; the user relays those from the old account, since the new one cannot message those spokes.
+- A hub in another account cannot see this machine's sessions, linked sessions, memory, or `~/.claude`, and the two hubs cannot message each other, so the old hub cannot forward. Only the committed note and GitHub cross. Either let in-flight spokes merge and retire before handing off, or split ownership: the old hub keeps merging and retiring the spokes it started (list them in the note under "Staying with the old hub"), and the new hub takes only new work and must not merge those PRs. The old hub renames itself `Retired hub - <repo>` only when its last spoke has retired. **Before a cross-account handoff, the old hub sends every retire message it owes** (after the deploy steps are done) and lists any it could not send under "Retires owed" in the note; the user relays those from the old account, since the new one cannot message those spokes.
 - A cloud spoke cannot message any hub. Its PR is the only channel, so nothing about it needs moving.
