@@ -1,9 +1,9 @@
 {
   "version": 1,
   "ref": "origin/main",
-  "head": "b3b6fbd50314fb91014370f872cad9b70dd6244e",
-  "headShort": "b3b6fbd5",
-  "headDate": "2026-11-29T23:50:25-08:00",
+  "head": "2531856017eca709e91f5acaeb49768ed575885b",
+  "headShort": "25318560",
+  "headDate": "2026-11-30T22:19:58-08:00",
   "generatedFrom": "https://github.com/zachheine/claude-hub-plugin.git",
   "prBase": "https://github.com/zachheine/claude-hub-plugin/pull",
   "kinds": [
@@ -25,12 +25,12 @@
     }
   ],
   "counts": {
-    "total": 47,
+    "total": 49,
     "byKind": {
-      "skill": 33,
+      "skill": 34,
       "release": 3,
       "docs": 1,
-      "chore": 10
+      "chore": 11
     }
   },
   "periods": [
@@ -63,6 +63,58 @@
     }
   ],
   "entries": [
+    {
+      "sha": "2531856017eca709e91f5acaeb49768ed575885b",
+      "short": "25318560",
+      "date": "2026-11-30T22:19:58-08:00",
+      "subject": "4.3: exit pass before merge; spokes retire without a docs PR",
+      "pr": null,
+      "type": null,
+      "scope": null,
+      "steps": [],
+      "files": 3,
+      "insertions": 15,
+      "deletions": 14,
+      "areas": [
+        {
+          "path": ".claude-plugin",
+          "files": 1
+        },
+        {
+          "path": "skills/hub",
+          "files": 1
+        },
+        {
+          "path": "skills/hub-handoff",
+          "files": 1
+        }
+      ],
+      "kind": "skill",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "c009540f97177309bed6b2784984d1f8f8497e20",
+      "short": "c009540f",
+      "date": "2026-11-29T23:50:27-08:00",
+      "subject": "chore(changelog): regenerate after 4.2.1",
+      "pr": null,
+      "type": "chore",
+      "scope": "changelog",
+      "steps": [],
+      "files": 1,
+      "insertions": 58,
+      "deletions": 6,
+      "areas": [
+        {
+          "path": "docs",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
     {
       "sha": "b3b6fbd50314fb91014370f872cad9b70dd6244e",
       "short": "b3b6fbd5",
