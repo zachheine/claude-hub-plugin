@@ -35,6 +35,17 @@ For each, check it landed somewhere durable: the repo's docs or CLAUDE.md, the m
 - A documentation gap and the PR already merged: file it as a `follow-up` issue, or comment the missing facts on the merged PR. Do not open a docs PR.
 - A documentation gap and the work is not merged: say so; don't start new work.
 
+## 2b. The user's own thinking (when they took part)
+
+If the user typed more than a couple of messages here beyond the opening brief (or the prompt says "deep"), their product thinking is the most valuable thing in this session and the easiest to lose: preferences, rejected options, why one approach beat another, what they said the product is for. Code and PR bodies rarely carry it.
+
+List each such point in one or two sentences, close to the user's words, and check it is captured (grep the repo's docs, CLAUDE.md, the PR body and comments). For each that is not:
+- the repo has a live hub (a session titled `Hub - <repo>`): send the hub the list in one message, "Product decisions from <this session's title>, not yet in the docs: …", and let it land them in its next docs PR;
+- no hub, PR merged: comment them on the merged PR under "Product decisions";
+- no PR at all: commit them to the repo's decision or scoping doc (or `docs/decisions.md`) on the default branch only if that is how the repo already works; otherwise put them in the reply and say where they should go.
+
+Standing preferences that apply beyond this repo go in the reply, flagged "for your global CLAUDE.md", for the user to decide.
+
 ## 3. Verdict
 
 **Never archive** when any of these hold; report it instead:
@@ -44,12 +55,13 @@ For each, check it landed somewhere durable: the repo's docs or CLAUDE.md, the m
 - this session is a hub (title starts "Hub -") with any linked spoke not yet retired (session-management list tool, `linked: true`): archiving a session archives its finished side sessions;
 - the user said "check only".
 
-Reply in at most six lines:
+Reply in at most seven lines (plus any product points listed for the user):
 
 ```
 Archive check: <READY | NOT READY>
 Work: <merged in #n as <sha> | no repo work | open PR #n | uncommitted …>
 Docs: <covered | gaps filed as #n, #m | gap: …>
+Your thinking: <captured | n points sent to the hub | commented on #n | n points listed below | not applicable>
 Follow-ups: <#n, #m filed now | already filed: … | none>
 <if NOT READY: the one thing needed, and who does it>
 ```
