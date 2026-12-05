@@ -13,7 +13,7 @@
 # First prompt of a session records and stays silent.
 
 SKILLS_DIR="$HOME/.claude/skills"
-WATCH="hub chores hub-handoff dispatch changelog"
+WATCH="hub chores hub-handoff dispatch changelog archive-check"
 STATE_DIR="$HOME/.claude/hooks/state"
 
 input="$(cat)"
