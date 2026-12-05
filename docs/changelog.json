@@ -1,9 +1,9 @@
 {
   "version": 1,
   "ref": "origin/main",
-  "head": "a22a4408c36f1d5c8e80759d92681a6459d88902",
-  "headShort": "a22a4408",
-  "headDate": "2026-11-30T22:36:40-08:00",
+  "head": "b2adceb1f2bced87ba8c1b796cbc9848c929d9bb",
+  "headShort": "b2adceb1",
+  "headDate": "2026-12-04T22:53:02-08:00",
   "generatedFrom": "https://github.com/zachheine/claude-hub-plugin.git",
   "prBase": "https://github.com/zachheine/claude-hub-plugin/pull",
   "kinds": [
@@ -25,12 +25,12 @@
     }
   ],
   "counts": {
-    "total": 51,
+    "total": 54,
     "byKind": {
-      "skill": 35,
+      "skill": 36,
       "release": 3,
       "docs": 1,
-      "chore": 12
+      "chore": 14
     }
   },
   "periods": [
@@ -63,6 +63,84 @@
     }
   ],
   "entries": [
+    {
+      "sha": "b2adceb1f2bced87ba8c1b796cbc9848c929d9bb",
+      "short": "b2adceb1",
+      "date": "2026-12-04T22:53:02-08:00",
+      "subject": "4.5: archive-check skill: decide whether an old session is complete and documented, then archive it",
+      "pr": null,
+      "type": null,
+      "scope": null,
+      "steps": [],
+      "files": 4,
+      "insertions": 64,
+      "deletions": 2,
+      "areas": [
+        {
+          "path": ".claude-plugin",
+          "files": 1
+        },
+        {
+          "path": "(root)",
+          "files": 1
+        },
+        {
+          "path": "hooks",
+          "files": 1
+        },
+        {
+          "path": "skills/archive-check",
+          "files": 1
+        }
+      ],
+      "kind": "skill",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "b47bdb26d47e27eb3299f08dca44ea05e0b42dc0",
+      "short": "b47bdb26",
+      "date": "2026-12-03T21:16:43-08:00",
+      "subject": "hooks: limit-stop.sh, log usage-limit stops and hold off idle sleep so auto-continue fires",
+      "pr": null,
+      "type": "hooks",
+      "scope": null,
+      "steps": [],
+      "files": 1,
+      "insertions": 13,
+      "deletions": 0,
+      "areas": [
+        {
+          "path": "hooks",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
+    {
+      "sha": "8aff1971f6961ae2667debf698bb4c86fbeee9c6",
+      "short": "8aff1971",
+      "date": "2026-11-30T22:36:42-08:00",
+      "subject": "chore(changelog): regenerate after 4.4",
+      "pr": null,
+      "type": "chore",
+      "scope": "changelog",
+      "steps": [],
+      "files": 1,
+      "insertions": 54,
+      "deletions": 6,
+      "areas": [
+        {
+          "path": "docs",
+          "files": 1
+        }
+      ],
+      "kind": "chore",
+      "body": null,
+      "hours": null
+    },
     {
       "sha": "a22a4408c36f1d5c8e80759d92681a6459d88902",
       "short": "a22a4408",
